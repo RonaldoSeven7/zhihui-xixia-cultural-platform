@@ -1,0 +1,281 @@
+// 智绘西夏 - Loading 组件样式
+
+// ============================================================================
+// 容器布局
+// ============================================================================
+
+.xixia-loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  
+  &.xixia-loading-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--background) / 0.95) 0%,
+      hsl(var(--background) / 0.98) 100%
+    );
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+.xixia-loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  
+  // 尺寸变体
+  &.xixia-loading-small {
+    .xixia-character-wrapper {
+      width: 60px;
+      height: 60px;
+    }
+    .xixia-loading-text {
+      font-size: 12px;
+    }
+  }
+  
+  &.xixia-loading-medium {
+    .xixia-character-wrapper {
+      width: 100px;
+      height: 100px;
+    }
+    .xixia-loading-text {
+      font-size: 14px;
+    }
+  }
+  
+  &.xixia-loading-large {
+    .xixia-character-wrapper {
+      width: 140px;
+      height: 140px;
+    }
+    .xixia-loading-text {
+      font-size: 16px;
+    }
+  }
+}
+
+// ============================================================================
+// 西夏文字动画
+// ============================================================================
+
+.xixia-character-wrapper {
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+
+.xixia-character {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 10px hsl(14 56% 53% / 0.3));
+  
+  // 光晕背景动画
+  .xixia-glow-bg {
+    animation: xixia-pulse 3s ease-in-out infinite;
+    transform-origin: center;
+  }
+  
+  // 西夏文字笔画组
+  .xixia-strokes {
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    
+    // 笔画依次浮现动画
+    .xixia-stroke {
+      stroke-dasharray: 200;
+      stroke-dashoffset: 200;
+      
+      &.stroke-1 {
+        stroke: hsl(14 56% 53%);  // 西夏赫
+        animation: xixia-draw 3s ease-in-out infinite;
+      }
+      
+      &.stroke-2 {
+        stroke: hsl(218 61% 42%); // 算力蓝
+        animation: xixia-draw 3s ease-in-out 0.3s infinite;
+      }
+      
+      &.stroke-3 {
+        stroke: hsl(45 100% 65%); // 鎏金色
+        animation: xixia-draw 3s ease-in-out 0.6s infinite;
+      }
+    }
+  }
+}
+
+// ============================================================================
+// 粒子效果（环绕文字）
+// ============================================================================
+
+.xixia-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    opacity: 0;
+    
+    &.particle-1 {
+      top: 10%;
+      left: 50%;
+      background: hsl(14 56% 53%);
+      animation: particle-float 4s ease-in-out infinite;
+    }
+    
+    &.particle-2 {
+      top: 50%;
+      right: 10%;
+      background: hsl(218 61% 42%);
+      animation: particle-float 4s ease-in-out 1s infinite;
+    }
+    
+    &.particle-3 {
+      bottom: 10%;
+      left: 50%;
+      background: hsl(45 100% 65%);
+      animation: particle-float 4s ease-in-out 2s infinite;
+    }
+    
+    &.particle-4 {
+      top: 50%;
+      left: 10%;
+      background: hsl(14 56% 53%);
+      animation: particle-float 4s ease-in-out 3s infinite;
+    }
+  }
+}
+
+// ============================================================================
+// 加载文案
+// ============================================================================
+
+.xixia-loading-text {
+  font-size: 14px;
+  color: hsl(var(--muted-foreground));
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  animation: text-fade 2s ease-in-out infinite;
+}
+
+// ============================================================================
+// 进度点动画
+// ============================================================================
+
+.xixia-loading-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: hsl(var(--primary));
+    opacity: 0.3;
+    
+    &.dot-1 {
+      animation: dot-bounce 1.4s ease-in-out infinite;
+    }
+    
+    &.dot-2 {
+      animation: dot-bounce 1.4s ease-in-out 0.2s infinite;
+    }
+    
+    &.dot-3 {
+      animation: dot-bounce 1.4s ease-in-out 0.4s infinite;
+    }
+  }
+}
+
+// ============================================================================
+// 动画定义
+// ============================================================================
+
+// 呼吸动画（光晕）
+@keyframes xixia-pulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+// 笔画绘制动画（逐渐浮现）
+@keyframes xixia-draw {
+  0% {
+    stroke-dashoffset: 200;
+    opacity: 0;
+  }
+  30% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  70% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -200;
+    opacity: 0;
+  }
+}
+
+// 粒子漂浮动画
+@keyframes particle-float {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-20px) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.8);
+  }
+}
+
+// 文字淡入淡出
+@keyframes text-fade {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+// 进度点跳动
+@keyframes dot-bounce {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}

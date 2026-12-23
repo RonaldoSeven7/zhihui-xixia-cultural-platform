@@ -1,0 +1,209 @@
+// 灵境·智绘 - 页面样式
+// 磨砂玻璃 + 鎏金边框风格（Glassmorphism + Golden Border）
+
+// ============================================================================
+// 磨砂玻璃输入框
+// ============================================================================
+
+.glass-input {
+  background: linear-gradient(
+    135deg,
+    hsl(0 0% 100% / 0.95) 0%,
+    hsl(0 0% 100% / 0.85) 100%
+  );
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  border: 1px solid hsl(var(--border) / 0.5);
+  box-shadow: 
+    0 4px 16px hsl(0 0% 0% / 0.05),
+    inset 0 1px 0 hsl(0 0% 100% / 0.9);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:focus-within {
+    border-color: hsl(var(--primary) / 0.5);
+    box-shadow: 
+      0 4px 20px hsl(var(--primary) / 0.15),
+      0 0 0 3px hsl(var(--primary) / 0.1),
+      inset 0 1px 0 hsl(0 0% 100% / 0.9);
+  }
+}
+
+// ============================================================================
+// 磨砂玻璃上传区域
+// ============================================================================
+
+.glass-upload-area {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--primary) / 0.03) 0%,
+    hsl(var(--secondary) / 0.02) 100%
+  );
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-color: hsl(var(--primary) / 0.3);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+  
+  .upload-icon {
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  
+  &:hover {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary) / 0.08) 0%,
+      hsl(var(--secondary) / 0.06) 100%
+    );
+    border-color: hsl(var(--primary) / 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px hsl(var(--primary) / 0.15);
+    
+    .upload-icon {
+      transform: translateY(-5px) scale(1.1);
+      color: hsl(var(--primary));
+    }
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// ============================================================================
+// 鎏金渐变生成按钮
+// ============================================================================
+
+.xixia-generate-btn {
+  position: relative;
+  background: var(--gradient-golden);
+  border: none;
+  box-shadow: 
+    0 8px 24px hsl(45 100% 65% / 0.4),
+    0 0 40px hsl(45 100% 65% / 0.3);
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  // 鎏金光泽动画层
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      transparent 0%,
+      hsl(0 0% 100% / 0.3) 50%,
+      transparent 100%
+    );
+    transform: translateX(-100%) skewX(-15deg);
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  // 悬停效果
+  &:hover:not([disabled]) {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 
+      0 12px 32px hsl(45 100% 65% / 0.5),
+      0 0 60px hsl(45 100% 65% / 0.4),
+      0 0 80px hsl(var(--primary) / 0.3);
+    
+    &::before {
+      transform: translateX(200%) skewX(-15deg);
+    }
+  }
+  
+  // 按下效果
+  &:active:not([disabled]) {
+    transform: translateY(-1px) scale(0.98);
+  }
+  
+  // 禁用状态
+  &[disabled] {
+    opacity: 0.7;
+    cursor: not-allowed;
+    box-shadow: 
+      0 4px 16px hsl(45 100% 65% / 0.2);
+  }
+}
+
+// ============================================================================
+// 加载动画（替换默认转圈）
+// ============================================================================
+
+.loading-spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid hsl(0 0% 100% / 0.3);
+  border-top-color: hsl(0 0% 100%);
+  border-radius: 50%;
+  animation: spinner-rotate 0.8s linear infinite;
+}
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ============================================================================
+// 咒语书标签增强
+// ============================================================================
+
+.px-4 .bg-card .flex.flex-row.flex-wrap.gap-2 > view {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  &:hover {
+    transform: translateY(-2px) scale(1.05);
+    background: hsl(var(--primary) / 0.15);
+    box-shadow: 0 4px 12px hsl(var(--primary) / 0.2);
+  }
+  
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+// ============================================================================
+// 结果卡片增强
+// ============================================================================
+
+.px-4 > .bg-card.rounded-2xl.p-4.shadow-elegant {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    box-shadow: 
+      0 12px 40px -12px hsl(var(--primary) / 0.4),
+      0 0 20px hsl(var(--primary) / 0.1);
+  }
+}
+
+// ============================================================================
+// 文化小知识卡片动画
+// ============================================================================
+
+.mt-4.bg-primary\/5 {
+  animation: slide-in-up 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  .i-mdi-book-open-page-variant {
+    animation: icon-bounce 1s ease-in-out;
+  }
+}
+
+@keyframes slide-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes icon-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}

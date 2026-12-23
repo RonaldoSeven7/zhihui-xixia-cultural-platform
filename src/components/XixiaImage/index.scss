@@ -1,0 +1,203 @@
+// 西夏图片组件样式
+
+// ============================================================================
+// 基础样式
+// ============================================================================
+
+.xixia-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+// ============================================================================
+// 骨架屏样式（呼吸动画）
+// ============================================================================
+
+.xixia-image-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--muted) / 0.6) 50%, hsl(var(--muted)) 75%);
+  border-radius: 8px;
+  
+  .skeleton-shimmer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    
+    // 呼吸动画（波浪扫过效果）
+    .shimmer-wave {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.15) 50%,
+        transparent 100%
+      );
+      animation: shimmer 2s infinite ease-in-out;
+    }
+  }
+  
+  // 骨架形状变体
+  &.skeleton-square {
+    aspect-ratio: 1 / 1;
+  }
+  
+  &.skeleton-circle {
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+  }
+  
+  &.skeleton-rect {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+// 波浪动画
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+// ============================================================================
+// 占位图样式（西夏图腾）
+// ============================================================================
+
+.xixia-image-placeholder {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, hsl(var(--muted) / 0.3) 0%, hsl(var(--muted) / 0.1) 100%);
+  border-radius: 8px;
+  
+  .placeholder-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  
+  .placeholder-text {
+    font-size: 12px;
+    color: hsl(var(--muted-foreground));
+    opacity: 0.6;
+  }
+}
+
+// ============================================================================
+// 西夏图腾样式（失败占位）
+// ============================================================================
+
+.xixia-totem {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  .totem-pattern {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    opacity: 0.3;
+    
+    // 西夏文字"夏"的抽象图案（简化版）
+    .pattern-top {
+      width: 40px;
+      height: 8px;
+      background: linear-gradient(90deg, 
+        hsl(var(--primary)) 0%, 
+        hsl(var(--primary) / 0.5) 50%, 
+        hsl(var(--primary)) 100%
+      );
+      border-radius: 2px;
+    }
+    
+    .pattern-middle {
+      width: 30px;
+      height: 12px;
+      background: hsl(var(--primary) / 0.7);
+      border-radius: 2px;
+      position: relative;
+      
+      &::before,
+      &::after {
+        content: '';
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: hsl(var(--primary) / 0.5);
+        border-radius: 50%;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      
+      &::before {
+        left: -12px;
+      }
+      
+      &::after {
+        right: -12px;
+      }
+    }
+    
+    .pattern-bottom {
+      width: 35px;
+      height: 10px;
+      background: linear-gradient(90deg, 
+        hsl(var(--secondary)) 0%, 
+        hsl(var(--secondary) / 0.6) 50%, 
+        hsl(var(--secondary)) 100%
+      );
+      border-radius: 2px;
+      position: relative;
+      
+      &::before {
+        content: '';
+        position: absolute;
+        width: 16px;
+        height: 4px;
+        background: hsl(var(--primary) / 0.4);
+        border-radius: 1px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
+}
+
+// ============================================================================
+// 呼吸动画（备用）
+// ============================================================================
+
+@keyframes breathe {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+// 可选：为图腾添加呼吸效果
+.xixia-totem .totem-pattern {
+  animation: breathe 2.5s ease-in-out infinite;
+}
