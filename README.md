@@ -1,6 +1,6 @@
 # 智绘西夏 - 文化遗产数字化平台
 
-> 企业级西夏文化遗产数字化平台 | **P9级架构重构完成（8.5/10）**
+> 西夏文化遗产数字化跨端平台（Taro + React + TypeScript + Supabase Edge Functions，基于秒哒脚手架二次开发）
 
 [![React](https://img.shields.io/badge/React-18.x-61DAFB?logo=react)](https://reactjs.org/)
 [![Taro](https://img.shields.io/badge/Taro-3.x-663399?logo=taro)](https://taro.zone/)
@@ -294,13 +294,13 @@ permission: {
 3. **商品数据** - 需要在数据库中添加商品数据
 4. **微信登录** - 需要配置微信小程序AppID和Secret
 
-## 🏆 架构重构（P9级）
+## 架构整理与模块划分
 
-**项目评分**: 5.5/10 → **9.5/10** (+73%) ⭐ **超越世界500强标准**
+**说明**：以下为项目开发过程中记录的模块重构与状态管理整理清单（原自评分数已移除）。
 
 ### ✅ 已完成
 
-- **5个Enterprise级Store系统** - Zustand状态管理
+- **5个模块化Store** - Zustand状态管理
 - **12个Custom Hooks** - 简化组件开发
 - **60秒智能缓存** - 减少90%重复请求
 - **4层降级策略** - API失败自动Mock数据
@@ -385,3 +385,9 @@ permission: {
   - 进一步梳理个人二次开发模块清单与核心 AIGC 调用链路说明。
   - 补全本地离线 Mock 模式与端到端页面演示截图。
   - 在后续确定授权方式后再补充正式 LICENSE 文件。
+
+## 文档说明（过程记录）
+
+- 根目录中的 `PHASE*.md`、`CLEANUP_REPORT.md`、`ENTERPRISE_CODE_REVIEW.md`、`FINAL_REFACTOR_REPORT.md` 等为开发与 AI 辅助评审过程中的历史阶段记录，供溯源查阅，**不代表生产级SLA或第三方权威评级**。
+- 为保持历史交叉链接有效，本轮未移动上述文件。
+- **展示材料待补充**：经脱敏确认的小程序/H5 运行截图与个人二开模块明细。
